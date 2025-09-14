@@ -1,0 +1,29 @@
+{% extends "base.html" %} {% block content %}
+<h2>Search Books</h2>
+<form method="POST">
+  <div class="mb-3">
+    <input
+      type="text"
+      name="query"
+      class="form-control"
+      placeholder="Search by title"
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+{% if results %}
+<h3 class="mt-4">Results:</h3>
+<ul class="list-group">
+  {% for book in results %}
+  <li class="list-group-item">
+    <strong>{{ book.title }}</strong> by {{ book.author }} {% if book.available
+    %}
+    <span class="badge bg-success">Available</span>
+    {% else %}
+    <span class="badge bg-danger">Unavailable</span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %} {% endblock %}
